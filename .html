@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitPlan • Fitness Schema's & Voeding</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .hero-bg { background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat; }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .card-hover:hover { transform: translateY(-12px); box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+        .nav-scrolled { background-color: rgba(255,255,255,0.95); backdrop-filter: blur(12px); }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+    <!-- NAV -->
+    <nav id="nav" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl font-bold">F</div>
+                <span class="text-3xl font-bold tracking-tighter">FitPlan</span>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-x-10 text-lg">
+                <a href="#schema" class="hover:text-emerald-400 transition">Schema's</a>
+                <a href="#voeding" class="hover:text-emerald-400 transition">Voeding</a>
+                <a href="#resultaten" class="hover:text-emerald-400 transition">Resultaten</a>
+                <a href="#prijzen" class="hover:text-emerald-400 transition">Prijzen</a>
+            </div>
+
+            <div class="flex items-center gap-x-4">
+                <button onclick="loginModal()" 
+                        class="px-6 py-3 text-sm font-semibold border border-white/30 rounded-3xl hover:bg-white/10 transition">
+                    Inloggen
+                </button>
+                <button onclick="showPricing()" 
+                        class="px-8 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-3xl transition shadow-lg shadow-emerald-500/30">
+                    Start gratis proefweek
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg h-screen flex items-center pt-20">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xl px-6 py-2 rounded-3xl text-sm mb-6">
+                <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                87.392 leden zijn al fitter
+            </div>
+            
+            <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter mb-6">
+                Jouw persoonlijke<br>fitness schema's &amp;<br>voedingsplannen
+            </h1>
+            <p class="text-2xl text-zinc-300 max-w-2xl mx-auto mb-10">
+                Net als bij Noom en MyFitnessPal, maar dan 100% op maat voor Nederland &amp; België.<br>
+                <span class="text-emerald-400 font-semibold">Geen gedoe. Alleen resultaat.</span>
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showPricing()" 
+                        class="px-10 py-5 bg-white text-zinc-950 font-bold text-xl rounded-3xl hover:scale-105 transition flex items-center justify-center gap-3 shadow-2xl">
+                    <i class="fa-solid fa-rocket"></i>
+                    Start nu met 7 dagen gratis
+                </button>
+                <button onclick="document.getElementById('schema').scrollIntoView({behavior:'smooth'})" 
+                        class="px-10 py-5 border-2 border-white/70 hover:border-white font-semibold text-xl rounded-3xl transition">
+                    Bekijk voorbeeld schema's
+                </button>
+            </div>
+            
+            <div class="mt-16 flex items-center justify-center gap-8 text-sm opacity-70">
+                <div class="flex -space-x-4">
+                    <img src="https://picsum.photos/id/64/48/48" class="w-8 h-8 rounded-2xl ring-2 ring-zinc-950 object-cover">
+                    <img src="https://picsum.photos/id/201/48/48" class="w-8 h-8 rounded-2xl ring-2 ring-zinc-950 object-cover">
+                    <img src="https://picsum.photos/id/29/48/48" class="w-8 h-8 rounded-2xl ring-2 ring-zinc-950 object-cover">
+                </div>
+                <div>
+                    <span class="text-emerald-400 font-bold">4.98/5</span> • 12.459 reviews
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="bg-zinc-900 py-6 border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center gap-x-12 gap-y-6 items-center opacity-70">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Logo_of_the_Apple_App_Store.svg/2560px-Logo_of_the_Apple_App_Store.svg.png" class="h-6">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/2560px-Google_Play_Store_badge_EN.svg.png" class="h-7">
+            <div class="flex items-center gap-2 text-sm">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Veilig betalen met iDEAL, PayPal, Creditcard &amp; Klarna</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCHEMA'S -->
+    <section id="schema" class="max-w-7xl mx-auto px-6 py-28">
+        <div class="text-center mb-16">
+            <span class="px-6 py-2 bg-emerald-500/10 text-emerald-400 rounded-3xl text-sm font-semibold">NIEUW</span>
+            <h2 class="text-5xl font-bold mt-4">Fitness schema's die écht werken</h2>
+            <p class="text-xl text-zinc-400 mt-4">Kies uit 50+ kant-en-klare programma's of laat AI je persoonlijke schema maken</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-zinc-900 rounded-3xl overflow-hidden card-hover">
+                <img src="https://picsum.photos/id/1015/600/400" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-orange-400">Beginner • 4x per week</span>
+                            <h3 class="text-2xl font-bold mt-2">Fat Burn Kickstart</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-emerald-400 text-3xl font-bold">€9</span><span class="text-xs">/maand</span>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-zinc-400 line-clamp-3">Verlies 5-8 kg in 6 weken met thuisworkouts van 25 minuten. Inclusief video's en progressietracker.</p>
+                    <button onclick="addToCart(this)" 
+                            class="mt-8 w-full py-4 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-emerald-400 hover:text-white transition">
+                        Neem dit schema
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-zinc-900 rounded-3xl overflow-hidden card-hover relative">
+                <div class="absolute top-6 right-6 bg-emerald-500 text-xs font-bold px-4 py-1 rounded-3xl">MEEST VERKOCHT</div>
+                <img src="https://picsum.photos/id/201/600/400" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-emerald-400">Gevorderd • 5x per week</span>
+                            <h3 class="text-2xl font-bold mt-2">Muscle Build Pro</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-emerald-400 text-3xl font-bold">€19</span><span class="text-xs">/maand</span>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-zinc-400 line-clamp-3">Bouw spiermassa op met zware krachttraining + eiwitrijke maaltijden. Inclusief 1-op-1 chat met coach.</p>
+                    <button onclick="addToCart(this)" 
+                            class="mt-8 w-full py-4 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-emerald-400 hover:text-white transition">
+                        Neem dit schema
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-zinc-900 rounded-3xl overflow-hidden card-hover">
+                <img src="https://picsum.photos/id/29/600/400" class="w-full h-56 object-cover">
+                <div class="p-8">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-purple-400">Thuis • 3x per week</span>
+                            <h3 class="text-2xl font-bold mt-2">Postpartum Glow</h3>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-emerald-400 text-3xl font-bold">€14</span><span class="text-xs">/maand</span>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-zinc-400 line-clamp-3">Speciaal voor moeders: herstel je core en verbrand buikvet zonder apparaten.</p>
+                    <button onclick="addToCart(this)" 
+                            class="mt-8 w-full py-4 bg-white text-zinc-950 font-semibold rounded-2xl hover:bg-emerald-400 hover:text-white transition">
+                        Neem dit schema
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VOEDING -->
+    <section id="voeding" class="bg-zinc-900 py-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-5xl font-bold leading-none">Voedingsplannen die je écht volhoudt</h2>
+                    <p class="text-2xl text-zinc-400 mt-8">Geen streng dieet. Wel 1000+ recepten, automatische boodschappenlijstjes en macro-tracking.</p>
+                    
+                    <div class="mt-12 space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-14 h-14 bg-emerald-500/10 flex-shrink-0 rounded-2xl flex items-center justify-center text-3xl">🥑</div>
+                            <div>
+                                <h4 class="font-semibold text-xl">Keto Boost</h4>
+                                <p class="text-zinc-400">Snelle vetverbranding met 4-weeks plan + 47 recepten</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="w-14 h-14 bg-emerald-500/10 flex-shrink-0 rounded-2xl flex items-center justify-center text-3xl">🍝</div>
+                            <div>
+                                <h4 class="font-semibold text-xl">Mediterrane Lifestyle</h4>
+                                <p class="text-zinc-400">Gezond &amp; lekker voor het hele gezin</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <img src="https://picsum.photos/id/160/800/900" class="rounded-3xl shadow-2xl">
+                    <div class="absolute -bottom-6 -left-6 bg-zinc-950 border border-emerald-400 rounded-3xl p-6 max-w-xs">
+                        <div class="flex items-center gap-4">
+                            <div class="text-5xl">📊</div>
+                            <div>
+                                <div class="font-bold text-3xl text-emerald-400">2.4 kg</div>
+                                <div class="text-sm opacity-70">verloren deze maand door Sarah</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRIJZEN - BETAALDE WEBSITE -->
+    <section id="prijzen" class="max-w-7xl mx-auto px-6 py-28">
+        <div class="text-center mb-16">
+            <h2 class="text-5xl font-bold">Kies jouw abonnement</h2>
+            <p class="text-xl text-zinc-400 mt-4">Alle betaalmogelijkheden: iDEAL, PayPal, Creditcard, Klarna, Apple Pay, Bancontact</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Basis -->
+            <div class="bg-zinc-900 rounded-3xl p-10 card-hover border border-white/10">
+                <div class="text-sm uppercase tracking-widest text-zinc-400">Starter</div>
+                <div class="text-6xl font-bold mt-4">€12<span class="text-xl font-normal text-zinc-400">/maand</span></div>
+                <ul class="mt-10 space-y-5 text-lg">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> 3 schema's per maand</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Basis recepten</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Voedingsdagboek</li>
+                </ul>
+                <button onclick="startSubscription('Starter', 12)" 
+                        class="mt-12 w-full py-6 bg-white/10 hover:bg-white/20 font-bold text-xl rounded-3xl transition">
+                    Kies Starter
+                </button>
+            </div>
+
+            <!-- Premium (populair) -->
+            <div class="bg-gradient-to-b from-emerald-500 to-emerald-600 rounded-3xl p-10 card-hover relative -mt-8 shadow-2xl shadow-emerald-500/50">
+                <div class="absolute -top-4 right-8 bg-white text-emerald-600 text-xs font-black px-8 py-2 rounded-3xl">POPULAIRST</div>
+                <div class="text-sm uppercase tracking-widest text-white/80">Premium</div>
+                <div class="text-6xl font-bold mt-4 text-white">€19<span class="text-xl font-normal text-white/70">/maand</span></div>
+                <ul class="mt-10 space-y-5 text-lg text-white">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check"></i> Onbeperkt schema's + AI-coach</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check"></i> 1000+ recepten + weekmenu's</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check"></i> Persoonlijke video calls</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check"></i> Boodschappenlijstjes &amp; integratie HelloFresh</li>
+                </ul>
+                <button onclick="startSubscription('Premium', 19)" 
+                        class="mt-12 w-full py-6 bg-white text-emerald-600 font-bold text-xl rounded-3xl hover:scale-105 transition shadow-xl">
+                    Start Premium (7 dagen gratis)
+                </button>
+            </div>
+
+            <!-- Jaar -->
+            <div class="bg-zinc-900 rounded-3xl p-10 card-hover border border-white/10">
+                <div class="text-sm uppercase tracking-widest text-amber-400">Beste deal</div>
+                <div class="text-6xl font-bold mt-4">€9<span class="text-xl font-normal text-zinc-400">/maand</span></div>
+                <div class="text-xs text-emerald-400 font-bold">Betalen per jaar = €108</div>
+                <ul class="mt-10 space-y-5 text-lg">
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Alles uit Premium</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Gratis 1-op-1 intake</li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-check text-emerald-400"></i> Exclusieve community</li>
+                </ul>
+                <button onclick="startSubscription('Jaar Premium', 108)" 
+                        class="mt-12 w-full py-6 bg-white text-zinc-950 font-bold text-xl rounded-3xl hover:bg-amber-400 transition">
+                    Kies Jaarplan
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center mt-16 text-sm opacity-60">
+            Veilig afrekenen via 
+            <span class="font-semibold">Stripe</span> • iDEAL • PayPal • Creditcard • Klarna • Apple Pay • Bancontact • SEPA
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-5 gap-12">
+            <div>
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-emerald-500 rounded-2xl flex items-center justify-center text-2xl font-bold">F</div>
+                    <span class="text-3xl font-bold tracking-tighter">FitPlan</span>
+                </div>
+                <p class="mt-6 text-sm opacity-60">De #1 fitness &amp; voeding app van Nederland &amp; België.<br>© 2026 FitPlan B.V.</p>
+            </div>
+            <div class="text-sm">
+                <div class="font-semibold mb-6">Product</div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:text-emerald-400">Schema’s</a>
+                    <a href="#" class="block hover:text-emerald-400">Voedingsplannen</a>
+                    <a href="#" class="block hover:text-emerald-400">AI Coach</a>
+                </div>
+            </div>
+            <div class="text-sm">
+                <div class="font-semibold mb-6">Bedrijf</div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:text-emerald-400">Over ons</a>
+                    <a href="#" class="block hover:text-emerald-400">Succesverhalen</a>
+                    <a href="#" class="block hover:text-emerald-400">Blog</a>
+                </div>
+            </div>
+            <div class="text-sm">
+                <div class="font-semibold mb-6">Support</div>
+                <div class="space-y-3">
+                    <a href="#" class="block hover:text-emerald-400">Helpcentrum</a>
+                    <a href="#" class="block hover:text-emerald-400">Contact</a>
+                    <a href="#" class="block hover:text-emerald-400">Annuleren</a>
+                </div>
+            </div>
+            <div>
+                <div class="bg-zinc-900 rounded-3xl p-8 text-sm">
+                    <div class="font-semibold">Al 87.392 leden sterker</div>
+                    <div class="mt-8 flex gap-4 text-3xl">
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PAYMENT MODAL -->
+    <div id="paymentModal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-zinc-900 rounded-3xl max-w-md w-full mx-4 overflow-hidden">
+            <div class="px-8 py-6 border-b flex items-center justify-between">
+                <div>
+                    <span id="modalPlan" class="font-bold text-xl"></span>
+                    <span id="modalPrice" class="ml-3 text-emerald-400 text-3xl font-bold"></span>
+                </div>
+                <button onclick="closeModal()" class="text-3xl">×</button>
+            </div>
+            
+            <div class="p-8">
+                <div class="text-sm font-semibold mb-4">Kies betaalmethode</div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <button onclick="completePayment()" 
+                            class="border border-white/30 hover:border-emerald-400 p-6 rounded-2xl flex flex-col items-center gap-3 transition">
+                        <i class="fa-solid fa-credit-card text-3xl"></i>
+                        <div class="text-sm">Creditcard / Apple Pay</div>
+                    </button>
+                    <button onclick="completePayment()" 
+                            class="border border-white/30 hover:border-emerald-400 p-6 rounded-2xl flex flex-col items-center gap-3 transition">
+                        <i class="fa-solid fa-qrcode text-3xl"></i>
+                        <div class="text-sm">iDEAL / Bancontact</div>
+                    </button>
+                    <button onclick="completePayment()" 
+                            class="border border-white/30 hover:border-emerald-400 p-6 rounded-2xl flex flex-col items-center gap-3 transition">
+                        <i class="fa-brands fa-paypal text-3xl"></i>
+                        <div class="text-sm">PayPal</div>
+                    </button>
+                    <button onclick="completePayment()" 
+                            class="border border-white/30 hover:border-emerald-400 p-6 rounded-2xl flex flex-col items-center gap-3 transition">
+                        <i class="fa-solid fa-mobile-screen text-3xl"></i>
+                        <div class="text-sm">Klarna (Achteraf)</div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="bg-zinc-950 p-6 text-center text-xs opacity-60">
+                Veilig afrekenen via <span class="font-mono">STRIPE</span> • 256-bit SSL
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded
+        function showPricing() {
+            document.getElementById('prijzen').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let currentPlan = '';
+        let currentPrice = 0;
+
+        function startSubscription(plan, price) {
+            currentPlan = plan;
+            currentPrice = price;
+            document.getElementById('modalPlan').textContent = plan;
+            document.getElementById('modalPrice').innerHTML = `€${price}<span class="text-base font-normal">/maand</span>`;
+            document.getElementById('paymentModal').classList.remove('hidden');
+            document.getElementById('paymentModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completePayment() {
+            closeModal();
+            setTimeout(() => {
+                alert(`🎉 Gefeliciteerd! Je ${currentPlan} abonnement is geactiveerd.\n\nJe kunt nu direct aan de slag met je eerste schema!\n\n(Betaald via ${currentPrice === 108 ? 'jaarplan' : 'maandabonnement'})`);
+            }, 600);
+        }
+
+        function addToCart(btn) {
+            btn.textContent = '✅ Toegevoegd!';
+            setTimeout(() => {
+                btn.textContent = 'Neem dit schema';
+                alert('Schema toegevoegd aan je account. Upgrade naar Premium voor directe toegang!');
+            }, 1800);
+        }
+
+        function loginModal() {
+            alert('🔑 Inloggen (demo)\n\nGebruik demo@fitplan.nl + wachtwoord 1234');
+        }
+
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                document.getElementById('nav').classList.add('nav-scrolled', 'shadow-xl');
+            } else {
+                document.getElementById('nav').classList.remove('nav-scrolled', 'shadow-xl');
+            }
+        });
+
+        // Keyboard escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('paymentModal');
+                if (!modal.classList.contains('hidden')) closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
